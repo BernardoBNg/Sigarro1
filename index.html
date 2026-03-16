@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard do Estudante - Projeto</title>
+    <style>
+        /* Estilos Gerais (Cores neutras e design moderno) */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f3f4f6; 
+            margin: 0; 
+            color: #1f2937; 
+        }
+        header { 
+            background-color: #2563eb; 
+            color: white; 
+            padding: 1rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 2rem auto; 
+            padding: 0 1rem; 
+        }
+
+        /* Cartão de Perfil */
+        .profile-card { 
+            background: white; 
+            border-radius: 8px; 
+            padding: 2rem; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+            display: flex; 
+            gap: 2rem; 
+            align-items: center; 
+            margin-bottom: 2rem; 
+            flex-wrap: wrap; 
+        }
+        .profile-img { 
+            width: 140px; 
+            height: 140px; 
+            background-color: #e5e7eb; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 4px solid #dbeafe;
+        }
+        .profile-info h2 { margin: 0 0 0.5rem 0; color: #111827; }
+        .profile-info p { margin: 0.25rem 0; color: #4b5563; font-size: 0.95rem; }
+        .course-badge { 
+            background-color: #dbeafe; 
+            color: #1e40af; 
+            padding: 0.3rem 0.8rem; 
+            border-radius: 20px; 
+            font-size: 0.85rem; 
+            font-weight: bold; 
+            display: inline-block; 
+            margin-top: 0.5rem; 
+        }
+        
+        /* Separadores (Tabs) */
+        .tabs-container { 
+            background: white; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+            overflow: hidden; 
+        }
+        .tab-buttons { 
+            display: flex; 
+            background-color: #f9fafb; 
+            border-bottom: 1px solid #e5e7eb; 
+            overflow-x: auto; 
+        }
+        .tab-btn { 
+            background: none; 
+            border: none; 
+            padding: 1rem 1.5rem; 
+            font-size: 1rem; 
+            font-weight: bold; 
+            color: #6b7280; 
+            cursor: pointer; 
+            border-bottom: 3px solid transparent; 
+            transition: all 0.2s; 
+            white-space: nowrap; 
+        }
+        .tab-btn:hover { color: #374151; background-color: #f3f4f6; }
+        .tab-btn.active { 
+            color: #2563eb; 
+            border-bottom-color: #2563eb; 
+            background-color: white; 
+        }
+        .tab-content { padding: 2rem; display: none; }
+        .tab-content.active { display: block; }
+
+        /* Tabela */
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+        th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        th { background-color: #f9fafb; font-weight: bold; color: #374151; }
+        tr:hover { background-color: #f9fafb; }
+
+        /* Rodapé */
+        footer { 
+            text-align: center; 
+            padding: 2rem; 
+            color: #6b7280; 
+            font-size: 0.85rem; 
+            margin-top: 2rem; 
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-size: 1.25rem; font-weight: bold;">🎓 Portal Académico Genérico</div>
+        <div style="font-size: 0.9rem;">Área do Estudante</div>
+    </header>
+
+    <div class="container">
+        <div class="profile-card">
+            <img src="https://via.placeholder.com/140" alt="Fotografia do Estudante" class="profile-img">
+            <div class="profile-info">
+                <h2>Nome do Estudante</h2>
+                <p><strong>Nº de Aluno:</strong> 202600000</p>
+                <p><strong>Email Institucional:</strong> aluno@universidade-exemplo.com</p>
+                <div class="course-badge">Licenciatura / Mestrado em Exemplo</div>
+                <p style="margin-top: 12px;"><strong>Ano Curricular:</strong> 3º Ano &nbsp;|&nbsp; <strong>Estado:</strong> A Frequentar</p>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="openTab(event, 'resumo')">Dados Gerais</button>
+                <button class="tab-btn" onclick="openTab(event, 'disciplinas')">Unidades Curriculares</button>
+            </div>
+
+            <div id="resumo" class="tab-content active">
+                <h3 style="margin-top: 0; color: #111827;">Resumo do Percurso</h3>
+                <p>Esta é uma secção base onde podes adicionar os dados sociodemográficos ou estatísticas do aluno para o teu projeto.</p>
+                <div style="background-color: #f3f4f6; padding: 1rem; border-radius: 6px; display: inline-block; margin-top: 1rem; border: 1px solid #e5e7eb;">
+                    Média Final Atual: <span style="font-size: 1.3rem; color: #2563eb; font-weight: bold; margin-left: 10px;">14,98</span>
+                </div>
+            </div>
+
+            <div id="disciplinas" class="tab-content">
+                <h3 style="margin-top: 0; color: #111827;">Plano de Estudos</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ano</th>
+                            <th>Sem.</th>
+                            <th>Código</th>
+                            <th>Unidade Curricular</th>
+                            <th>Nota</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>UC101</td>
+                            <td>Introdução ao Projeto</td>
+                            <td>16</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>UC102</td>
+                            <td>Desenvolvimento Web</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>UC201</td>
+                            <td>Sistemas de Informação</td>
+                            <td>--</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Portal Base para Projeto de Estudante. <br>
+        Criado para fins educativos e de desenvolvimento web.
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            // Esconde todo o conteúdo dos tabs
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove a classe "active" de todos os botões
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            
+            // Mostra o tab atual e adiciona a classe "active" ao botão clicado
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>
